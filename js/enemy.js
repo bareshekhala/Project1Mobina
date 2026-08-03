@@ -1,0 +1,28 @@
+class Enemy {
+  constructor(randomY) {
+    this.node = document.createElement("img");
+    this.node.src = "./images/Archive/div.png";
+    gameBoxNode.append(this.node);
+
+    this.x = gameBoxNode.offsetWidth;
+    this.y = randomY;
+    this.height = 200;
+    this.width = 200;
+    this.speed = 3;
+
+    // adjusting the initial values of the DOM node
+    this.node.style.position = "absolute";
+    this.node.style.left = `${this.x}px`;
+    this.node.style.top = `${this.y}px`;
+    this.node.style.height = `${this.height}px`;
+    this.node.style.width = `${this.width}px`;
+ this.node.style.zIndex = "5";
+        this.node.style.objectFit = "contain";
+  }
+  //* all enemy methods will go here
+  automaticMovementLeft() {
+    this.x -= this.speed;
+    this.node.style.left = `${this.x}px`;
+  }
+
+}

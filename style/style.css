@@ -1,0 +1,217 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: fantasy;
+}
+.mainFont {
+  font-size: 100px;
+  color: #fff;
+ 
+  animation: shadow-dance 2s infinite;
+  font-weight: bolder;
+}
+
+@keyframes shadow-dance {
+  0%,
+  100% {
+    text-shadow:
+      5px 5px 0 #ffc800,
+      10px 10px 0 #00d4ff;
+  }
+  50% {
+    text-shadow:
+      -5px -5px 0 #00d4ff,
+      -10px -10px 0 #4d3e43;
+  }
+}
+
+.GameBox {
+  width: 1000px;
+  height: 600px;
+
+  position: relative; /* allows us to position inner elements (absolute) related the the game-box */
+  overflow: hidden; /* prevents elements to visually exit the game-box */
+  user-select: none; /* prevents elements inside the game-box to be highlighted. This improves the user experience for click events on the game-box */
+
+  border: 4px solid #f8fafc;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+#game-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+button:hover {
+  background-color: #fdefb1;
+}
+
+button {
+  display: flex;
+  flex-direction: row;
+  background-color: white;
+  justify-content: center;
+  align-items: center;
+  color: #634e43;
+  padding: 14px 24px;
+  font-size: 18px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(193, 154, 27, 0.685);
+  width: auto;
+}
+.btn-1 {
+  font-size: 30px;
+}
+.btn-2 {
+  font-size: 22px;
+}
+.btn-3 {
+  font-size: 18px;
+  width: 120px;
+}
+.game-controls {
+  position: absolute;
+  display: flex;
+  bottom: 30px;
+  right: 30px;
+  gap: 15px;
+  z-index: 100;
+}
+.container {
+  display: flex;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+}
+
+/*.GameBox * {
+  pointer-events: none; /* prevents elements in the game-box to be dragged. This improves the user experience for click events on the game-box } */
+
+#game-screen,
+#game-over-screen,
+#character-screen {
+  width: 100%;
+  height: 100vh;
+  display: none;
+}
+
+/* to make the images take the whole screen */
+.first-image,
+#last-image {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  object-fit: cover;
+  z-index: -1; /* to send the image behind everything */
+}
+
+/*text in the middle */
+.first-screen-text,
+.last-screen-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  transform: translate(-50%, -50%);
+}
+
+#character-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 270px;
+  margin: 2em;
+
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 15px;
+  width: 260px;
+  height: 420px;
+}
+.card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card-image {
+  position: relative;
+  border-radius: 18px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  top: 20px;
+}
+#arashImg {
+  position: relative;
+  top: 55px;
+}
+#faranakImg {
+  position: relative;
+
+  right: 60px;
+  top: 55px;
+}
+.card-image img {
+  width: 500px;
+  height: 500px;
+  object-fit: contain;
+}
+.card:hover .card-image img {
+  max-width: 120%;
+  max-height: 120%;
+}
+#character-screen {
+  flex-direction: column;
+}
+
+#character-container {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+}
+.card-name {
+  font-size: 32px;
+  text-align: center;
+}
+.card-description {
+  font-size: 20px;
+  line-height: 1.5;
+  text-align: center;
+  margin-bottom: 15px;
+}
+.card span {
+  font-size: 20px;
+  font-weight: bold;
+  color: #433b21;
+}
+.selected{
+    border: 3px solid gold;
+    transform: scale(1.05);
+}

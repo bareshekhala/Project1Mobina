@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>king's Book</title>
+    <link rel="stylesheet" href="/style/style.css" />
+  </head>
+  <body>
+    <section id="start-screen" class="container">
+      <div class="first-screen-text">
+        <h1 class="mainFont">Heros Tales</h1>
+
+        <button class="btn-1" id="choose-character-btn">
+          Choose Your Hero
+        </button>
+        <button class="btn-2" id="howToPlay">Info</button>
+      </div>
+
+      <img class="first-image" src="./images/firstImage.png" />
+    </section>
+
+    <section id="character-screen" class="container">
+      <div id="character-container">
+        <div class="card">
+          <div class="card-image">
+            <img id="faranakImg" src="./images/Archive/Faranak.png" alt="Faranak" />
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-name">Faranak</h2>
+            <p class="card-description">
+              A courageous heroine who commands the power of light to defeat
+              evil.
+            </p>
+            <span>Weapon: Light</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-image">
+            <img src="./images/Archive/Gordafarid.png" alt="Gordafarid" />
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-name">Gordafarid</h2>
+            <p class="card-description">
+              A fearless warrior whose unmatched swordsmanship protects the
+              kingdom.
+            </p>
+            <span>Weapon: Sword</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-image">
+            <img src="./images/Archive/Rostam.png" alt="Rostam" />
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-name">Rostam</h2>
+            <p class="card-description">
+              A legendary champion with immense strength who crushes every
+              enemy.
+            </p>
+            <span>Weapon: Mace</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-image">
+            <img id="arashImg" src="./images/Archive/Arash.png" alt="Arash" />
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-name">Arash</h2>
+            <p class="card-description">
+              A legendary archer whose unmatched courage inspire
+              hope on every battlefield.
+            </p>
+            <span>Weapon: Bow & Arrow</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn-1">Let's Rise The Sun</button>
+
+      <img
+        class="first-image"
+        id="secondPageImage"
+        src="./images/firstImage.png"
+        alt="Background"
+      />
+    </section>
+
+    <section id="game-screen" class="container">
+      <div class="GameBox">
+        <video autoplay muted loop id="game-video">
+          <source src="./images/movie.mp4" type="video/mp4" />
+          <source src="./images/movie.ogg" type="video/ogg" />
+        </video>
+      </div>
+      <div class="game-controls">
+        <button id="pause-btn" class="btn-3">Pause</button>
+        <button id="exit-btn" class="btn-3">Exit</button>
+      </div>
+    </section>
+
+    <section id="game-over-screen" class="container">
+      <div class="last-screen-text">
+        <h2 class="mainFont">Your Sun Set</h2>
+        <p style="font-size: 60px">You Lost Your Land</p>
+        <button id="resume-btn" class="btn-2">Try again?</button>
+      </div>
+      <img id="last-image" src="./images/gameoverImg.png" />
+    </section>
+
+    <script src="./js/main.js"></script>
+    <script src="./js/player.js"></script>
+    <script src="./js/enemy.js"></script>
+  </body>
+</html>
