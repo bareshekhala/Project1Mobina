@@ -126,8 +126,10 @@ let lives = 4;
 let enemySpeed = 3;
 let spawnRate = 2000;
 
+
 //* GLOBAL GAME FUNCTIONS
 function startGame() {
+    
   characterScreenNode.style.display = "none";
   gameScreenNode.style.display = "flex";
   stopGame();
