@@ -3,19 +3,26 @@ const startScreenNode = document.querySelector("#start-screen");
 const characterScreenNode = document.querySelector("#character-screen");
 const gameScreenNode = document.querySelector("#game-screen");
 const gameOverScreenNode = document.querySelector("#game-over-screen");
+const gameWinScreenNode = document.querySelector("#win-screen");
 const chooseCharacterBtnNode = document.querySelector("#choose-character-btn");
 const howToPlayBtnNode = document.querySelector("#howToPlay");
 const startBtnNode = document.querySelector("#start-btn");
 const pauseBtnNode = document.querySelector("#pause-btn");
 const exitBtnNode = document.querySelector("#exit-btn");
+const winResumeBtnNode = document.querySelector("#win-resume-btn");
 const resumeBtnNode = document.querySelector("#resume-btn");
 const gameBoxNode = document.querySelector(".GameBox");
 const cards = document.querySelectorAll(".card");
 const theVideo = document.querySelector("#game-video");
 
-//* EVENT LISTENERS
-let selectedHeroImgSrc = "./images/Archive/Faranak.png"; // default
+//* Game functionality
+const scoreNode = document.querySelector("#score-display");
+const livesNode = document.querySelector("#lives-display");
+const timeNode = document.querySelector("#time-display");
 
+//* EVENT LISTENERS
+let selectedCharacter = "";
+let selectedWeapon = "";
 
 cards.forEach((card) => {
   card.addEventListener("click", () => {
@@ -23,8 +30,15 @@ cards.forEach((card) => {
       card.classList.remove("selected");
     });
     card.classList.add("selected");
+    selectedCharacter = card.dataset.hero;
+    selectedWeapon = card.dataset.weapon;
+
+   // console.log(selectedCharacter);
+   // console.log(selectedWeapon);
+
   });
 });
+
 chooseCharacterBtnNode.addEventListener("click", () => {
   startScreenNode.style.display = "none";
   characterScreenNode.style.display = "flex";
@@ -40,6 +54,11 @@ exitBtnNode.addEventListener("click", () => {
 
 resumeBtnNode.addEventListener("click", () => {
   gameOverScreenNode.style.display = "none";
+  characterScreenNode.style.display = "flex";
+});
+
+winResumeBtnNode.addEventListener("click", () => {
+  gameWinScreenNode.style.display = "none";
   characterScreenNode.style.display = "flex";
 });
 
@@ -63,99 +82,237 @@ window.addEventListener("keydown", (event) => {
       playerObj.moveUp();
     } else if (event.key === "ArrowDown" || event.key === "s") {
       playerObj.moveDown();
+    } else if (event.code === "Space") {
+      shoot();
     }
   }
 });
 
 //* GLOBAL GAME VARIABLES
-let playerObj = null; // the game has not starter, so there is no player
+let playerObj = null;
 let enemiesArr = [];
 let gameIntervalId = null;
 let enemySpawnIntervalId = null;
+let weaponsArr = [];
+let difficultyIntervalId = null;
+let timeIntervalId = null;
+
+let score = 0;
+let lives = 4;
+let enemySpeed = 3;
+let spawnRate = 2000;
 
 //* GLOBAL GAME FUNCTIONS
 function startGame() {
   characterScreenNode.style.display = "none";
   gameScreenNode.style.display = "flex";
-stopGame()
-  //2. add the initial elements
-  playerObj = new Player(selectedHeroImgSrc);
-  playerObj.createPlayer();
-  //3. start the main interval of the game
-  gameIntervalId = setInterval(gameLoop, Math.floor(1000 / 60));
+  stopGame();
+  score = 0;
+  lives = 4;
+  enemySpeed = 3;
+  spawnRate = 2000;
+  isPaused = false;
+  pauseBtnNode.innerText = "Pause";
+  reset();
 
-  //4. create all other intervals
-  enemySpawnIntervalId = setInterval(addNewEnemy, 2000);
+  playerObj = new Player(selectedCharacter);
+  playerObj.createPlayer();
+
+  gameIntervalId = setInterval(gameLoop, Math.floor(1000 / 60));
+  enemySpawnIntervalId = setInterval(addNewEnemy, spawnRate);
+  difficultyIntervalId = setInterval(() => {
+    if (isPaused) return;
+    increaseDifficulty();
+  }, 10000);
+  timeIntervalId = setInterval(() => {
+    if (isPaused) return;
+    timeRemaining--;
+    timerDisplay();
+    if (timeRemaining === 0) {
+      gameWin();
+    }
+  }, 1000);
 }
+
+function gameWin() {
+  stopGame();
+  gameScreenNode.style.display = "none";
+  gameWinScreenNode.style.display = "flex";
+}
+
 function stopGame() {
   clearInterval(gameIntervalId);
   clearInterval(enemySpawnIntervalId);
-  enemiesArr.forEach(enemy => {
+  clearInterval(difficultyIntervalId);
+  clearInterval(timeIntervalId);
+
+  enemiesArr.forEach((enemy) => {
     if (enemy.node) enemy.node.remove();
   });
-    enemiesArr = [];
+  enemiesArr = [];
   if (playerObj && playerObj.node) {
     playerObj.node.remove();
     playerObj = null;
   }
+
+  weaponsArr.forEach((weapon) => {
+  if (weapon.node) weapon.node.remove();
+});
+weaponsArr = [];
+}
+
+
+function gameOver() {
+  stopGame();
+  gameScreenNode.style.display = "none";
+  gameOverScreenNode.style.display = "flex";
+}
+function reset() {
+  score = 0;
+  lives = 4;
+  timeRemaining = 30;
+  enemySpeed = 3;
+  spawnRate = 2000;
+  isPaused = false;
+  pauseBtnNode.innerText = "Pause";
+  timerDisplay();
+  livesDisplay();
+}
+function livesDisplay() {
+  scoreNode.innerText = `Score: ${score}`;
+  livesNode.innerText = `Lives: ${lives}`;
+}
+function timerDisplay() {
+  const minutes = Math.floor(timeRemaining / 60)
+    .toString()
+    .padStart(2, "0");
+
+  const seconds = (timeRemaining % 60).toString().padStart(2, "0");
+
+  timeNode.innerText = `Time: ${minutes}:${seconds}`;
+}
+
+function shoot() {
+      //console.log(selectedWeapon);
+
+  let weapon = new Weapon(
+    playerObj.x + playerObj.width - 60,
+    playerObj.y + playerObj.height / 2 -70,
+    selectedWeapon,
+  );
+
+  weaponsArr.push(weapon);
 }
 
 function addNewEnemy() {
   if (isPaused) return;
-  let randomPosY = Math.random() * (gameBoxNode.offsetHeight - 50);
-
-  let enemyObj = new Enemy(randomPosY);
+  let randomPosY = Math.random() * (gameBoxNode.offsetHeight - 200);
+  let randomImage = enemyImages[Math.floor(Math.random() * enemyImages.length)];
+  let enemyObj = new Enemy(randomImage, randomPosY);
+  enemyObj.speed = enemySpeed;
   enemiesArr.push(enemyObj);
 }
 
-function checkEnemyDespawn() {
+function checkDespawn() {
   if (enemiesArr.length === 0) {
-    return; // you don't need to check anything
+    return;
   }
-
   if (enemiesArr[0].x <= 0 - enemiesArr[0].width) {
-    // the first element arrived to the end of the screen, so, remove it
-    //! TO remove an element from game we always remove it from both environments
-    //! first, from the DOM
     enemiesArr[0].node.remove();
-    //! second, from any JS structure that is checking it
     enemiesArr.splice(0, 1);
   }
-}
-function checkCollisionPlayerEnemy() {
-  enemiesArr.forEach((enemyObj) => {
-    if (checkCollision(playerObj, enemyObj)) {
-      gameOver();
-    }
-  });
+  if (weaponsArr.length === 0) {
+    return;
+  }
+  if (weaponsArr.length > 0 && weaponsArr[0].x >= gameBoxNode.offsetWidth) {
+    weaponsArr[0].node.remove();
+    weaponsArr.splice(0, 1);
+  }
 }
 
-function gameOver() {
-  gameScreenNode.style.display = "none";
-  gameOverScreenNode.style.display = "flex";
+function checkCollisionPlayerEnemy() {
+  for (let i = 0; i < enemiesArr.length; i++) {
+    if (checkCollision(playerObj, enemiesArr[i])) {
+      lives--;
+      livesDisplay();
+      enemiesArr[i].node.remove();
+      enemiesArr.splice(i, 1);
+      i--;
+      if (lives === 0) {
+        gameOver();
+        break;
+      }
+    }
+  }
+}
+function checkCollisionWeaponEnemy() {
+  for (let j = 0; j < weaponsArr.length; j++) {
+    for (let m = 0; m < enemiesArr.length; m++) {
+      if (checkCollision(weaponsArr[j], enemiesArr[m])) {
+        //if (checkCollision(weaponsArr[j], enemiesArr[m])) {
+        //console.log("HIT!");}
+        enemiesArr[m].node.remove();
+        enemiesArr.splice(m, 1);
+        weaponsArr[j].node.remove();
+        weaponsArr.splice(j, 1);
+        score += 10;
+        livesDisplay();
+        j--;
+        break;
+      }
+    }
+  }
+}
+function increaseDifficulty() {
+  enemySpeed += 0.5;
+  if (spawnRate > 600) {
+    spawnRate -= 200;
+    clearInterval(enemySpawnIntervalId);
+    enemySpawnIntervalId = setInterval(addNewEnemy, spawnRate);
+  }
 }
 
 function checkCollision(element1, element2) {
+  // Adding buffers to reduce the bounding boxes (hitboxes) since the images
+  // have transparent areas and use object-fit: contain.
+  const pBufferX = element1.width * 0.4;
+  const pBufferY = element1.height * 0.35;
+  const eBufferX = element2.width * 0.2;
+  const eBufferY = element2.height * 0.15;
+
+  const rect1 = {
+    left: element1.x + pBufferX,
+    right: element1.x + element1.width - pBufferX,
+    top: element1.y + pBufferY,
+    bottom: element1.y + element1.height - pBufferY,
+  };
+
+  const rect2 = {
+    left: element2.x + eBufferX,
+    right: element2.x + element2.width - eBufferX,
+    top: element2.y + eBufferY,
+    bottom: element2.y + element2.height - eBufferY,
+  };
+
   return (
-    element1.x < element2.x + element2.width &&
-    element1.x + element1.width > element2.x &&
-    element1.y < element2.y + element2.height &&
-    element1.y + element1.height > element2.y
-  ); // true if colliding, false if not colliding
+    rect1.left < rect2.right &&
+    rect1.right > rect2.left &&
+    rect1.top < rect2.bottom &&
+    rect1.bottom > rect2.top
+  );
 }
 
 function gameLoop() {
-// console.log("this is running 60 times per second") // 60 fps
+  if (isPaused) return;
+  enemiesArr.forEach((enemyObj) => {
+    enemyObj.automaticMovementLeft();
+  });
 
-// automatic movements
-// enemyObj.automaticMovementLeft()
-enemiesArr.forEach((enemyObj) => {
-  enemyObj.automaticMovementLeft();
-});
+  weaponsArr.forEach((weapon) => {
+    weapon.move();
+  });
 
-// colision checks
-checkCollisionPlayerEnemy();
-// moment checks for when to delete element
-checkEnemyDespawn();
-// moment checks for when to add element
+  checkCollisionWeaponEnemy();
+  checkDespawn();
+  checkCollisionPlayerEnemy();
 }

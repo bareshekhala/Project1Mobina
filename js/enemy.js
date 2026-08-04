@@ -1,7 +1,7 @@
 class Enemy {
-  constructor(randomY) {
+  constructor(randomImage,randomY) {
     this.node = document.createElement("img");
-    this.node.src = "./images/Archive/div.png";
+    this.node.src = randomImage;
     gameBoxNode.append(this.node);
 
     this.x = gameBoxNode.offsetWidth;
@@ -26,3 +26,9 @@ class Enemy {
   }
 
 }
+
+const enemyImages = [
+  "./images/Archive/div.png",
+  "./images/Archive/black.png",
+  "./images/Archive/sepid.png"
+];

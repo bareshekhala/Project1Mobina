@@ -22,9 +22,13 @@
 
     <section id="character-screen" class="container">
       <div id="character-container">
-        <div class="card">
+        <div class="card" data-weapon="./images/weaponImage/faranakWe.png" data-hero="./images/Archive/Faranak.png">
           <div class="card-image">
-            <img id="faranakImg" src="./images/Archive/Faranak.png" alt="Faranak" />
+            <img
+              id="faranakImg"
+              src="./images/Archive/Faranak.png"
+              alt="Faranak"
+            />
           </div>
 
           <div class="card-body">
@@ -37,7 +41,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-weapon="./images/weaponImage/gordWe.png" data-hero="./images/Archive/Gordafarid.png">
           <div class="card-image">
             <img src="./images/Archive/Gordafarid.png" alt="Gordafarid" />
           </div>
@@ -52,7 +56,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-weapon="./images/weaponImage/rostamWe.png" data-hero="./images/Archive/Rostam.png">
           <div class="card-image">
             <img src="./images/Archive/Rostam.png" alt="Rostam" />
           </div>
@@ -67,7 +71,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-weapon="./images/weaponImage/arashWe.png" data-hero="./images/Archive/Arash.png">
           <div class="card-image">
             <img id="arashImg" src="./images/Archive/Arash.png" alt="Arash" />
           </div>
@@ -75,8 +79,8 @@
           <div class="card-body">
             <h2 class="card-name">Arash</h2>
             <p class="card-description">
-              A legendary archer whose unmatched courage inspire
-              hope on every battlefield.
+              A legendary archer whose unmatched courage inspire hope on every
+              battlefield.
             </p>
             <span>Weapon: Bow & Arrow</span>
           </div>
@@ -94,6 +98,11 @@
     </section>
 
     <section id="game-screen" class="container">
+      <div id="game-functionality">
+        <div id="score-display">Score: 0</div>
+        <div id="lives-display">Lives: 4</div>
+        <div id="time-display">Time: 120</div>
+      </div>
       <div class="GameBox">
         <video autoplay muted loop id="game-video">
           <source src="./images/movie.mp4" type="video/mp4" />
@@ -115,8 +124,18 @@
       <img id="last-image" src="./images/gameoverImg.png" />
     </section>
 
+    <section id="win-screen" class="container">
+      <div class="win-screen-text">
+        <h2 class="mainFont">You Win!</h2>
+        <p style="font-size: 40px">You Saved Your Land!</p>
+        <button id="win-resume-btn" class="btn-2">Play Again?</button>
+      </div>
+      <img id="win-image" src="./images/firstImage.png" class="first-image" />
+    </section>
+
     <script src="./js/main.js"></script>
     <script src="./js/player.js"></script>
     <script src="./js/enemy.js"></script>
+    <script src="./js/weapon.js"></script>
   </body>
 </html>

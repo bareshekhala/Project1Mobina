@@ -7,11 +7,11 @@ class Player {
   createPlayer() {
     this.node = document.createElement("img");
     this.node.src = this.imageSource;
-    this.x = 60;
-    this.y = 160;
+    this.x = 0;
+    this.y = 50;
     // this.y = gameBoxNode.offsetHeight / 2
-    this.height = 150;
-    this.width = 150;
+    this.height = 300;
+    this.width = 300;
     this.node.style.position = "absolute";
     this.node.style.left = `${this.x}px`;
     this.node.style.top = `${this.y}px`;
@@ -29,12 +29,12 @@ class Player {
     }
 
     this.y -= 20;
-    this.node.style.top = `${this.y}px`; // ! every time we adjust a numerical value from the object, we need to adjust the DOM
+    this.node.style.top = `${this.y}px`; 
   }
 
   moveDown() {
     console.log(this.y + this.height, gameBoxNode.offsetHeight);
-    if (this.y + this.height >= gameBoxNode.offsetHeight) {
+    if (this.y + this.height >= gameBoxNode.offsetHeight + 50) {
       return;
     }
 
