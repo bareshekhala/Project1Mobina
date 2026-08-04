@@ -13,16 +13,22 @@ const winResumeBtnNode = document.querySelector("#win-resume-btn");
 const resumeBtnNode = document.querySelector("#resume-btn");
 const gameBoxNode = document.querySelector(".GameBox");
 const cards = document.querySelectorAll(".card");
-const theVideo = document.querySelector("#game-video");
+const homeNode = document.querySelector("#homebtn")
+//const theVideo = document.querySelector("#game-video");
 
 //* Game functionality
 const scoreNode = document.querySelector("#score-display");
 const livesNode = document.querySelector("#lives-display");
 const timeNode = document.querySelector("#time-display");
+const heartNode = document.querySelectorAll(".heart");
+
+const audioNode = document.querySelector("#gameAudio");
+//console.log(audioNode);
+const musicbtnNode = document.querySelector("#pauseMusic");
 
 //* EVENT LISTENERS
-let selectedCharacter = "";
-let selectedWeapon = "";
+let selectedCharacter = cards[0].dataset.hero;
+let selectedWeapon = cards[0].dataset.weapon;
 
 cards.forEach((card) => {
   card.addEventListener("click", () => {
@@ -45,6 +51,10 @@ chooseCharacterBtnNode.addEventListener("click", () => {
 });
 
 startBtnNode.addEventListener("click", startGame);
+homeNode.addEventListener("click", ()=>{
+    characterScreenNode.style.display = "none";
+    startScreenNode.style.display = "flex"
+})
 
 exitBtnNode.addEventListener("click", () => {
   stopGame();
@@ -62,15 +72,29 @@ winResumeBtnNode.addEventListener("click", () => {
   characterScreenNode.style.display = "flex";
 });
 
+musicbtnNode.addEventListener("click",()=>{
+      console.log("clicked");
+
+    if(audioNode.paused){
+        audioNode.play();
+        musicbtnNode.innerText = "Stop 🎶 "
+    }
+    else {
+        audioNode.pause();
+        musicbtnNode.innerText = "Start 🎶"
+    }
+});
+
+
 let isPaused = false;
 pauseBtnNode.addEventListener("click", () => {
   if (!isPaused) {
     isPaused = true;
-    pauseBtnNode.innerText = "Pause";
+    pauseBtnNode.innerText = "Resume";
     theVideo.play();
   } else {
     isPaused = false;
-    pauseBtnNode.innerText = "Resume";
+    pauseBtnNode.innerText = "Pause";
     theVideo.pause();
   }
 });
@@ -170,17 +194,28 @@ function gameOver() {
 function reset() {
   score = 0;
   lives = 4;
-  timeRemaining = 30;
+  timeRemaining = 120;
   enemySpeed = 3;
   spawnRate = 2000;
   isPaused = false;
   pauseBtnNode.innerText = "Pause";
   timerDisplay();
-  livesDisplay();
+  scoreDisplay();
+  livesDisplay()
 }
-function livesDisplay() {
+function scoreDisplay() {
   scoreNode.innerText = `Score: ${score}`;
-  livesNode.innerText = `Lives: ${lives}`;
+}
+
+function livesDisplay(){
+    heartNode.forEach((heart, index)=>{
+        if (index < lives){
+            heart.style.display = "flex"
+        }
+        else {
+            heart.style.display = "none"
+        }
+    })
 }
 function timerDisplay() {
   const minutes = Math.floor(timeRemaining / 60)
@@ -256,7 +291,7 @@ function checkCollisionWeaponEnemy() {
         weaponsArr[j].node.remove();
         weaponsArr.splice(j, 1);
         score += 10;
-        livesDisplay();
+        scoreDisplay();
         j--;
         break;
       }

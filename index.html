@@ -7,6 +7,22 @@
     <link rel="stylesheet" href="/style/style.css" />
   </head>
   <body>
+    <section id="menu">
+      <div>
+        <audio
+          id="gameAudio"
+          style="display: none"
+          src="./music/Blue_as_the_Turquoise_Night_of_Neyshabur_IV_feat_Karen_Ouzouni.mp3"
+          controls
+          autoplay
+          loop
+        ></audio>
+      </div>
+      <div>
+        <button id="pauseMusic">Stop 🎶</button>
+      </div>
+    </section>
+
     <section id="start-screen" class="container">
       <div class="first-screen-text">
         <h1 class="mainFont">Heros Tales</h1>
@@ -14,15 +30,45 @@
         <button class="btn-1" id="choose-character-btn">
           Choose Your Hero
         </button>
-        <button class="btn-2" id="howToPlay">Info</button>
       </div>
-
       <img class="first-image" src="./images/firstImage.png" />
+      <div id="info">
+        <div class="info-card">
+          <h2>🎮 Controls</h2>
+          <p>↑ / W &nbsp; Move Up</p>
+          <p>↓ / S &nbsp; Move Down</p>
+          <p>Space &nbsp; Attack</p>
+        </div>
+
+        <div class="info-card">
+          <h2>⚔️ Objective</h2>
+          <p>■ Defeat enemies</p>
+          <p>■ Avoid attacks</p>
+          <p>■ Survive the timer</p>
+        </div>
+
+        <div class="info-card">
+          <h2>❤️ Lives</h2>
+          <p>■ Start with 4 hearts.</p>
+          <p>■ Each hit costs 1 heart.</p>
+          <p>■ 0 hearts = Game Over.</p>
+        </div>
+
+        <div class="info-card">
+          <h2>🏆 Victory</h2>
+          <p>■ Restore the Sun.</p>
+          <p>■ Save the kingdom.</p>
+        </div>
+      </div>
     </section>
 
     <section id="character-screen" class="container">
       <div id="character-container">
-        <div class="card" data-weapon="./images/weaponImage/faranakWe.png" data-hero="./images/Archive/Faranak.png">
+        <div
+          class="card"
+          data-weapon="./images/weaponImage/faranakWe.png"
+          data-hero="./images/Archive/Faranak.png"
+        >
           <div class="card-image">
             <img
               id="faranakImg"
@@ -41,7 +87,11 @@
           </div>
         </div>
 
-        <div class="card" data-weapon="./images/weaponImage/gordWe.png" data-hero="./images/Archive/Gordafarid.png">
+        <div
+          class="card"
+          data-weapon="./images/weaponImage/gordWe.png"
+          data-hero="./images/Archive/Gordafarid.png"
+        >
           <div class="card-image">
             <img src="./images/Archive/Gordafarid.png" alt="Gordafarid" />
           </div>
@@ -56,7 +106,11 @@
           </div>
         </div>
 
-        <div class="card" data-weapon="./images/weaponImage/rostamWe.png" data-hero="./images/Archive/Rostam.png">
+        <div
+          class="card"
+          data-weapon="./images/weaponImage/rostamWe.png"
+          data-hero="./images/Archive/Rostam.png"
+        >
           <div class="card-image">
             <img src="./images/Archive/Rostam.png" alt="Rostam" />
           </div>
@@ -71,7 +125,11 @@
           </div>
         </div>
 
-        <div class="card" data-weapon="./images/weaponImage/arashWe.png" data-hero="./images/Archive/Arash.png">
+        <div
+          class="card"
+          data-weapon="./images/weaponImage/arashWe.png"
+          data-hero="./images/Archive/Arash.png"
+        >
           <div class="card-image">
             <img id="arashImg" src="./images/Archive/Arash.png" alt="Arash" />
           </div>
@@ -89,6 +147,8 @@
 
       <button id="start-btn" class="btn-1">Let's Rise The Sun</button>
 
+      <button id="homebtn" class="btn-">Home</button>
+
       <img
         class="first-image"
         id="secondPageImage"
@@ -100,14 +160,21 @@
     <section id="game-screen" class="container">
       <div id="game-functionality">
         <div id="score-display">Score: 0</div>
-        <div id="lives-display">Lives: 4</div>
+
+        <div id="lives-display">
+          <img class="heart" src="./images/heart.png" />
+          <img class="heart" src="./images/heart.png" />
+          <img class="heart" src="./images/heart.png" />
+          <img class="heart" src="./images/heart.png" />
+        </div>
         <div id="time-display">Time: 120</div>
       </div>
       <div class="GameBox">
-        <video autoplay muted loop id="game-video">
+        <img src="./images/forGame.png" id="game-video" />
+        <!-- <video autoplay muted loop id="game-video">
           <source src="./images/movie.mp4" type="video/mp4" />
           <source src="./images/movie.ogg" type="video/ogg" />
-        </video>
+        </video> -->
       </div>
       <div class="game-controls">
         <button id="pause-btn" class="btn-3">Pause</button>
@@ -127,10 +194,10 @@
     <section id="win-screen" class="container">
       <div class="win-screen-text">
         <h2 class="mainFont">You Win!</h2>
-        <p style="font-size: 40px">You Saved Your Land!</p>
+        <p style="font-size: 40px" style="font-weight: bolder;">You Saved Your Land!</p>
         <button id="win-resume-btn" class="btn-2">Play Again?</button>
       </div>
-      <img id="win-image" src="./images/firstImage.png" class="first-image" />
+      <img id="win-image" src="./images/winImage.png" class="first-image" />
     </section>
 
     <script src="./js/main.js"></script>

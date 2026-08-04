@@ -4,6 +4,9 @@
   box-sizing: border-box;
   font-family: fantasy;
 }
+body{
+  background-color: #f7eab1;
+}
 .mainFont {
   font-size: 100px;
   color: #fff;
@@ -27,8 +30,8 @@
 }
 
 .GameBox {
-  width: 1000px;
-  height: 600px;
+  width: 1200px;
+  height: 800px;
 
   position: relative; /* allows us to position inner elements (absolute) related the the game-box */
   overflow: hidden; /* prevents elements to visually exit the game-box */
@@ -227,4 +230,60 @@ button {
 .selected{
     border: 3px solid gold;
     transform: scale(1.05);
+}
+#lives-display{
+  display: flex;
+    flex-direction: row;
+align-items: center;
+}
+.heart{
+  width: 60px;  
+  height: 60px;
+}
+#game-functionality{
+  background-color: #fdefb1;
+  color: #433b21;
+  top: 660px;
+}
+#info{
+
+    display:flex;
+    flex-direction: row;
+    gap:25px;
+margin-bottom: auto;
+padding: 20px;
+    flex-wrap:nowrap;
+}
+
+.info-card{
+
+    width:240px;
+    height:180px;
+
+    padding:20px;
+
+    background-color: #f7eab1;
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:15px;
+}
+
+.info-card h2{
+    text-align:center;
+    margin-bottom:18px;
+    font-size:28px;
+}
+
+.info-card p{
+    font-size:18px;
+    line-height:1.6;
+}
+#menu{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+
+    z-index: 9999;
+
+    display: flex;
+    gap: 10px;
 }
