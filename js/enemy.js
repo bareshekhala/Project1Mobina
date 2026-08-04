@@ -10,14 +10,13 @@ class Enemy {
     this.width = 200;
     this.speed = 3;
 
-    // adjusting the initial values of the DOM node
     this.node.style.position = "absolute";
     this.node.style.left = `${this.x}px`;
     this.node.style.top = `${this.y}px`;
     this.node.style.height = `${this.height}px`;
     this.node.style.width = `${this.width}px`;
  this.node.style.zIndex = "5";
-        this.node.style.objectFit = "contain";
+this.node.style.objectFit = "contain";
   }
   //* all enemy methods will go here
   automaticMovementLeft() {
