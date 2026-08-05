@@ -14,6 +14,12 @@ const resumeBtnNode = document.querySelector("#resume-btn");
 const gameBoxNode = document.querySelector(".GameBox");
 const cards = document.querySelectorAll(".card");
 const homeNode = document.querySelector("#homebtn");
+let userNode = document.querySelector("#mySubmit");
+let nameNode = document.querySelector("#username");
+let labelNode = document.querySelector("#label");
+let lostNode = document.querySelector("#lostLand");
+let firstScreenText = document.querySelector(".first-screen-text");
+
 //const theVideo = document.querySelector("#game-video");
 
 //* Game functionality
@@ -43,6 +49,38 @@ cards.forEach((card) => {
     // console.log(selectedWeapon);
   });
 });
+let username;
+userNode.addEventListener("click", () => {
+  username = nameNode.value;
+
+  if (username === "") {
+    username = "Random Hero";
+  }
+
+  startBtnNode.innerText = `Let's Rise The Sun ${username}`;
+
+  nameNode.style.display = "none";
+  userNode.style.display = "none";
+  labelNode.style.display = "none";
+
+  let backBtn = document.createElement("button");
+  backBtn.innerText = "Back";
+  firstScreenText.appendChild(backBtn);
+  backBtn.addEventListener("click", () => {
+    nameNode.style.display = "block";
+    userNode.style.display = "block";
+    labelNode.style.display = "block";
+    nameNode.value = "";
+    username = "";
+    startBtnNode.innerText = "Let's Rise The Sun";
+
+    backBtn.remove();
+  });
+});
+  
+
+  //console.log(username)
+
 
 chooseCharacterBtnNode.addEventListener("click", () => {
   startScreenNode.style.display = "none";
@@ -89,7 +127,8 @@ pauseBtnNode.addEventListener("click", () => {
     isPaused = true;
     pauseBtnNode.innerText = "Resume";
     theVideo.play();
-  } else {
+  }
+   else {
     isPaused = false;
     pauseBtnNode.innerText = "Pause";
     theVideo.pause();
@@ -154,13 +193,16 @@ function startGame() {
     }
   }, 1000);
 }
-
 function gameWin() {
   stopGame();
+  const winMessage = document.querySelector("#winMessage");
+  winMessage.innerHTML = `
+    <h2 style="font-size:60px;">🏆 Well Done, ${username}!</h2>
+    <p style="font-size:40px;">Your Score: ${score}</p>
+  `;
   gameScreenNode.style.display = "none";
   gameWinScreenNode.style.display = "flex";
 }
-
 function stopGame() {
   clearInterval(gameIntervalId);
   clearInterval(enemySpawnIntervalId);
@@ -186,6 +228,7 @@ function gameOver() {
   stopGame();
   gameScreenNode.style.display = "none";
   gameOverScreenNode.style.display = "flex";
+  lostNode.innerText = `You Lost Your Land ${username}`;
 }
 function reset() {
   score = 0;
