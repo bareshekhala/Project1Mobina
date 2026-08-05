@@ -93,4 +93,4 @@ Choose one of four legendary heroes and survive waves of enemies until time runs
 - 🎵 **Background Music:** *Blue as the Turquoise Night of Neyshabur* by **Kayhan Kalhor**, recorded by **Yo-Yo Ma** and the **Silk Road Ensemble** on *Silk Road Journeys: When Strangers Meet* (2001).
 
 ## 🤖 AI Assistance
-A complete log of the AI prompts and responses used during the development of this project is available in [AI_Prompts.md](./AI_Prompts.md).
+A complete log of the AI prompts and responses used during the development of this project is available in [AI_Prompts.md](./AI_usage.md).
