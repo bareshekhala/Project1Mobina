@@ -13,7 +13,7 @@ const winResumeBtnNode = document.querySelector("#win-resume-btn");
 const resumeBtnNode = document.querySelector("#resume-btn");
 const gameBoxNode = document.querySelector(".GameBox");
 const cards = document.querySelectorAll(".card");
-const homeNode = document.querySelector("#homebtn")
+const homeNode = document.querySelector("#homebtn");
 //const theVideo = document.querySelector("#game-video");
 
 //* Game functionality
@@ -39,9 +39,8 @@ cards.forEach((card) => {
     selectedCharacter = card.dataset.hero;
     selectedWeapon = card.dataset.weapon;
 
-   // console.log(selectedCharacter);
-   // console.log(selectedWeapon);
-
+    // console.log(selectedCharacter);
+    // console.log(selectedWeapon);
   });
 });
 
@@ -51,10 +50,10 @@ chooseCharacterBtnNode.addEventListener("click", () => {
 });
 
 startBtnNode.addEventListener("click", startGame);
-homeNode.addEventListener("click", ()=>{
-    characterScreenNode.style.display = "none";
-    startScreenNode.style.display = "flex"
-})
+homeNode.addEventListener("click", () => {
+  characterScreenNode.style.display = "none";
+  startScreenNode.style.display = "flex";
+});
 
 exitBtnNode.addEventListener("click", () => {
   stopGame();
@@ -72,19 +71,17 @@ winResumeBtnNode.addEventListener("click", () => {
   characterScreenNode.style.display = "flex";
 });
 
-musicbtnNode.addEventListener("click",()=>{
-      console.log("clicked");
+musicbtnNode.addEventListener("click", () => {
+  console.log("clicked");
 
-    if(audioNode.paused){
-        audioNode.play();
-        musicbtnNode.innerText = "Stop 🎶 "
-    }
-    else {
-        audioNode.pause();
-        musicbtnNode.innerText = "Start 🎶"
-    }
+  if (audioNode.paused) {
+    audioNode.play();
+    musicbtnNode.innerText = "Stop 🎶 ";
+  } else {
+    audioNode.pause();
+    musicbtnNode.innerText = "Start 🎶";
+  }
 });
-
 
 let isPaused = false;
 pauseBtnNode.addEventListener("click", () => {
@@ -126,10 +123,8 @@ let lives = 4;
 let enemySpeed = 3;
 let spawnRate = 2000;
 
-
 //* GLOBAL GAME FUNCTIONS
 function startGame() {
-    
   characterScreenNode.style.display = "none";
   gameScreenNode.style.display = "flex";
   stopGame();
@@ -182,11 +177,10 @@ function stopGame() {
   }
 
   weaponsArr.forEach((weapon) => {
-  if (weapon.node) weapon.node.remove();
-});
-weaponsArr = [];
+    if (weapon.node) weapon.node.remove();
+  });
+  weaponsArr = [];
 }
-
 
 function gameOver() {
   stopGame();
@@ -203,21 +197,20 @@ function reset() {
   pauseBtnNode.innerText = "Pause";
   timerDisplay();
   scoreDisplay();
-  livesDisplay()
+  livesDisplay();
 }
 function scoreDisplay() {
   scoreNode.innerText = `Score: ${score}`;
 }
 
-function livesDisplay(){
-    heartNode.forEach((heart, index)=>{
-        if (index < lives){
-            heart.style.display = "flex"
-        }
-        else {
-            heart.style.display = "none"
-        }
-    })
+function livesDisplay() {
+  heartNode.forEach((heart, index) => {
+    if (index < lives) {
+      heart.style.display = "flex";
+    } else {
+      heart.style.display = "none";
+    }
+  });
 }
 function timerDisplay() {
   const minutes = Math.floor(timeRemaining / 60)
@@ -230,11 +223,11 @@ function timerDisplay() {
 }
 
 function shoot() {
-      //console.log(selectedWeapon);
+  //console.log(selectedWeapon);
 
   let weapon = new Weapon(
     playerObj.x + playerObj.width - 60,
-    playerObj.y + playerObj.height / 2 -70,
+    playerObj.y + playerObj.height / 2 - 70,
     selectedWeapon,
   );
 
