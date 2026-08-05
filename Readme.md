@@ -3,7 +3,7 @@ This is a 2D browser game inspired by the legendary heroes of **the Shahnameh (T
 
 ## 🔥 Inspiration
 The inspiration for this game comes from the Shahnameh (The Book of Kings), one of my favorite books and one of the greatest works of Persian literature.
-I designed this game around four of my favorite Shahnameh heroes—Rostam, Arash, Gordafarid, and Faranak—along with several enemies inspired by the same epic.
+I designed this game around four of my favorite Shahnameh heroes: Rostam, Arash, Gordafarid, and Faranak, along with several enemies inspired by the same epic.
 
 ## 🤔 About the Game
 Choose one of four legendary heroes and survive waves of enemies until time runs out. Defeat enemies, protect your lives, and restore the Sun to save the kingdom.
