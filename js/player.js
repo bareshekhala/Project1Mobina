@@ -29,7 +29,7 @@ class Player {
     }
 
     this.y -= 20;
-    this.node.style.top = `${this.y}px`; 
+    this.node.style.top = `${this.y}px`;
   }
 
   moveDown() {

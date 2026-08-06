@@ -77,10 +77,8 @@ userNode.addEventListener("click", () => {
     backBtn.remove();
   });
 });
-  
 
-  //console.log(username)
-
+//console.log(username)
 
 chooseCharacterBtnNode.addEventListener("click", () => {
   startScreenNode.style.display = "none";
@@ -127,8 +125,7 @@ pauseBtnNode.addEventListener("click", () => {
     isPaused = true;
     pauseBtnNode.innerText = "Resume";
     theVideo.play();
-  }
-   else {
+  } else {
     isPaused = false;
     pauseBtnNode.innerText = "Pause";
     theVideo.pause();
@@ -153,13 +150,14 @@ let playerObj = null;
 let enemiesArr = [];
 let gameIntervalId = null;
 let enemySpawnIntervalId = null;
+let enemyWSpawnIntervalId = null;
 let weaponsArr = [];
 let difficultyIntervalId = null;
 let timeIntervalId = null;
 
 let score = 0;
 let lives = 4;
-let enemySpeed = 3;
+let enemySpeed = 3.3;
 let spawnRate = 2000;
 
 //* GLOBAL GAME FUNCTIONS
@@ -180,6 +178,7 @@ function startGame() {
 
   gameIntervalId = setInterval(gameLoop, Math.floor(1000 / 60));
   enemySpawnIntervalId = setInterval(addNewEnemy, spawnRate);
+  enemyWSpawnIntervalId = setInterval(addNewEnemyW, 10000);
   difficultyIntervalId = setInterval(() => {
     if (isPaused) return;
     increaseDifficulty();
@@ -208,6 +207,7 @@ function stopGame() {
   clearInterval(enemySpawnIntervalId);
   clearInterval(difficultyIntervalId);
   clearInterval(timeIntervalId);
+  clearInterval(enemyWSpawnIntervalId);
 
   enemiesArr.forEach((enemy) => {
     if (enemy.node) enemy.node.remove();
@@ -285,7 +285,15 @@ function addNewEnemy() {
   enemyObj.speed = enemySpeed;
   enemiesArr.push(enemyObj);
 }
+function addNewEnemyW() {
+  //console.log("Wave enemy!");
 
+  if (isPaused) return;
+  let randomPosY = Math.random() * (gameBoxNode.offsetHeight - 200);
+  let enemyWObj = new EnemyW(randomPosY);
+  enemyWObj.speed = enemySpeed;
+  enemiesArr.push(enemyWObj);
+}
 function checkDespawn() {
   if (enemiesArr.length === 0) {
     return;
@@ -348,10 +356,10 @@ function increaseDifficulty() {
 function checkCollision(element1, element2) {
   // Adding buffers to reduce the bounding boxes (hitboxes) since the images
   // have transparent areas and use object-fit: contain.
-  const pBufferX = element1.width * 0.4;
-  const pBufferY = element1.height * 0.35;
-  const eBufferX = element2.width * 0.2;
-  const eBufferY = element2.height * 0.15;
+  const pBufferX = element1.width * 0.45;
+  const pBufferY = element1.height * 0.5;
+  const eBufferX = element2.width * 0.23;
+  const eBufferY = element2.height * 0.2;
 
   const rect1 = {
     left: element1.x + pBufferX,

@@ -31,7 +31,6 @@ body {
   }
 }
 
-
 .GameBox {
   width: 1200px;
   height: 800px;
@@ -219,8 +218,6 @@ button {
   margin-bottom: auto;
   padding: 35px;
   flex-wrap: nowrap;
-
-
 }
 
 .info-card {
@@ -291,17 +288,11 @@ button {
 .melting-text {
   position: relative;
 
-  background: linear-gradient(
-    90deg,
-    #ff6f61,
-    #ffbd44,
-    #ff6f61
-  );
+  background: linear-gradient(90deg, #ff6f61, #ffbd44, #ff6f61);
 
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-
 }
 
 @keyframes melt {
@@ -314,16 +305,40 @@ button {
     transform: translateY(20px);
   }
 }
-  #lostLand{
+#lostLand {
   animation: melt 3s infinite ease-in-out;
-  background: linear-gradient(
-    90deg,
-    #FFFFFF,
-    #EAAEA3,
-    #F4AE60
-  );
+  background: linear-gradient(90deg, #ffffff, #eaaea3, #f4ae60);
 
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+@keyframes glow {
+  0% {
+    filter: drop-shadow(0 0 5px gold);
   }
+
+  50% {
+    filter: drop-shadow(0 0 20px gold);
+  }
+
+  100% {
+    filter: drop-shadow(0 0 5px gold);
+  }
+}
+.faranakWeapon {
+  filter: drop-shadow(4px 4px 3px #f44aec);
+}
+
+.gordWeapon {
+  filter: drop-shadow(4px 4px 3px #559fd0);
+}
+
+.rostamWeapon {
+  filter: drop-shadow(4px 4px 3px #ff5555);
+}
+
+.arashWeapon {
+  filter: drop-shadow(4px 4px 3px rgb(51, 192, 63));
+}
