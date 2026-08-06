@@ -356,15 +356,15 @@ function checkCollision(element1, element2) {
   // Adding buffers to reduce the bounding boxes (hitboxes) since the images
   // have transparent areas and use object-fit: contain.
   const pBufferX = element1.width * 0.45;
-  const pBufferY = element1.height * 0.5;
+  const pBufferY = element1.height * 0.4;
   const eBufferX = element2.width * 0.23;
-  const eBufferY = element2.height * 0.2;
+  const eBufferY = element2.height * 0.30;
 
   const rect1 = {
     left: element1.x + pBufferX,
     right: element1.x + element1.width - pBufferX,
     top: element1.y + pBufferY,
-    bottom: element1.y + element1.height - pBufferY,
+    bottom: element1.y + element1.height - pBufferY -5,
   };
 
   const rect2 = {
