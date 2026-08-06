@@ -44,13 +44,15 @@ Choose one of four legendary heroes and survive waves of enemies until time runs
 - Click **"Choose Your Character"**.
 - Choose your preferred character by clicking on its card.
 - Click **"Let's Rise the Sun"** to start the game.
-- Move the player, avoid the enemies and throw your weapon
-- If you lose you can try again
+- Move the player, avoid the enemies and throw your weapon.
+- If you lose you can try again.
 
 ## ⭐ Features
 - Four playable heroes
 - Different hero weapons
-- Enemy spawning system
+- Character specific glowing weapon effects
+- Random enemy spawning system
+- Special wave-moving enemy
 - Collision detection
 - Score system
 - Lives system
@@ -86,7 +88,7 @@ Choose one of four legendary heroes and survive waves of enemies until time runs
 
 ## 🚀 Live Demo
 
-👉 https://bareshekhala.github.io/Project1Mobina/
+👉 https://project1-mobina.vercel.app/
 
 ## 🙏 Credits
 
