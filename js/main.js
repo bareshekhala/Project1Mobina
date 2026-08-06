@@ -45,8 +45,7 @@ cards.forEach((card) => {
     selectedCharacter = card.dataset.hero;
     selectedWeapon = card.dataset.weapon;
 
-    // console.log(selectedCharacter);
-    // console.log(selectedWeapon);
+    
   });
 });
 let username;
